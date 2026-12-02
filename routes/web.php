@@ -13,6 +13,8 @@ use App\Http\Middleware\HttpRedirect;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\BAPController;
 use App\Http\Controllers\PTCController;
+use App\Http\Controllers\PointExpirationController;
+use App\Http\Controllers\LitNotifyController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\StatsController;
 use App\Http\Middleware\EnsureTokenIsValid;
@@ -90,6 +92,8 @@ Route::get('/test_email_service', [LogEmailsController::class, 'test_email']);
 Route::post('send_mail_new', [SendMailController::class, 'sendMailNew']);
 Route::post('/point_acquisition', [PTCController::class, 'acquisition']);
 Route::post('/point_redeem', [PTCController::class, 'redeem']);
+Route::post('/point_expiration', [PointExpirationController::class, 'expire']);
+Route::post('/lit_notify_points_acq', [LitNotifyController::class, 'notify']);
 Route::get('/migrate_transaction', [MigrateTransactionController::class, 'migrate_transaction']);
 // Route::get('/');
 Route::get('stran2', function(){
