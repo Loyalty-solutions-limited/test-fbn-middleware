@@ -72,7 +72,7 @@ class PointExpirationController extends Controller
             }
         }
 
-        $url = $this->url . 'PointToCash/Expiration';
+        $url = $this->url . 'Expiration';
 
         try {
             $response = $this->makeGuzzle($url, $payload);
